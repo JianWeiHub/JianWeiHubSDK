@@ -9,11 +9,13 @@
     <packaging>jar</packaging>
     <name>JianWeiHub SDK</name>
     <description>Java SDK for JianWeiHub merchant data verification API</description>
+    <url>https://github.com/JianWeiHub/JianWeiHubSDK</url>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <gpg.executable>gpg</gpg.executable>
         <okhttp.version>4.12.0</okhttp.version>
         <jackson.version>2.15.2</jackson.version>
     </properties>
@@ -51,8 +53,9 @@
     </licenses>
     <developers>
         <developer>
-            <id>jianweihub</id>
-            <name>JianWeiHub Team</name>
+            <id>JianWeiHub</id>
+            <name>JianWeiHub</name>
+            <email>MitaiEST@hotmail.com</email>
         </developer>
     </developers>
     <scm>
@@ -100,4 +103,42 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>central-publish</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.7</version>
+                        <configuration>
+                            <gpgExecutable>${gpg.executable}</gpgExecutable>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.11.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>true</autoPublish>
+                            <waitUntil>published</waitUntil>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
