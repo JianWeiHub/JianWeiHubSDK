@@ -56,9 +56,9 @@
         </developer>
     </developers>
     <scm>
-        <connection>scm:git:https://github.com/jianweihub/jianweihub-sdk.git</connection>
-        <developerConnection>scm:git:git@github.com:jianweihub/jianweihub-sdk.git</developerConnection>
-        <url>https://github.com/jianweihub/jianweihub-sdk</url>
+        <connection>scm:git:https://github.com/JianWeiHub/JianWeiHubSDK.git</connection>
+        <developerConnection>scm:git:git@github.com:JianWeiHub/JianWeiHubSDK.git</developerConnection>
+        <url>https://github.com/JianWeiHub/JianWeiHubSDK</url>
     </scm>
 
     <build>
